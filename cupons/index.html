@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cupons de fim de ano — Afiações Neves</title>
+  <meta property="og:title" content="Cupons de fim de ano — Afiações Neves">
+  <meta property="og:description" content="Descontos na afiação de lâminas, tesouras e máquinas. Valem até 31/12.">
+  <meta property="og:image" content="https://nevesrafa.github.io/afiacaoneves/cupons/banner.png">
+  <meta property="og:url" content="https://nevesrafa.github.io/afiacaoneves/cupons/?src=grp">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    body { font-family: system-ui, sans-serif; margin:0; background:#f7f7f7; color:#111; }
+    .card { max-width: 680px; margin:0 auto; background:#fff; min-height:100vh; }
+    .card img { width:100%; display:block; }
+    .pad { padding: 22px; }
+    .coupon { border:2px solid #d4af37; border-radius:14px; padding:16px 18px; margin:14px 0; }
+    .code { color:#8a6d1a; font-weight:800; letter-spacing:2px; font-size:20px; }
+    .kind { float:right; background:#0b2545; color:#f5f1e6; border-radius:10px;
+      padding:4px 12px; font-weight:700; }
+    .coupon h2 { font-size:18px; margin:8px 0 4px; }
+    .coupon p { margin:4px 0; color:#444; font-size:14px; }
+    .min { color:#8a6d1a; }
+    a.cta { display:block; margin:18px 0; padding:14px; background:#25d366; color:#fff;
+      text-align:center; text-decoration:none; border-radius:10px; font-weight:700; }
+    ul { line-height:1.8; }
+    .note { color:#666; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="cupons/banner.png" alt="Cupons de fim de ano">
+    <div class="pad">
+      <div class='coupon'><div class='code'>BEMVINDO10</div><div class='kind'>10%</div><h2>10% na 1ª afiação</h2><p>Desconto de boas-vindas para quem está chegando agora.</p></div><div class='coupon'><div class='code'>KITFIMDEANO</div><div class='kind'>R$ 20,00</div><h2>R$ 20 off em serviços acima de R$ 150</h2><p>Para máquinas, secadores e sopradores — o acerto grande do fim de ano.</p><p class='min'>pedido mínimo: R$ 150,00</p></div><div class='coupon'><div class='code'>INDICA10</div><div class='kind'>10%</div><h2>10% para quem indica e para o indicado</h2><p>Indicou um colega de banho e tosa? Os dois ganham 10%.</p></div>
+      <a class="cta" href="https://wa.me/5519996226053">Chamar no WhatsApp: (19) 99622-6053</a>
+      <h3>Serviços</h3>
+      <ul><li><strong>Afiação de lâminas de tosa</strong> — a partir de R$ 25,00</li><li><strong>Afiação e ajuste de tesouras profissionais</strong> — a partir de R$ 30,00</li><li><strong>Recuperação de lâminas condenadas</strong> — sob avaliação técnica R$ 0,00</li><li><strong>Solda de dentes quebrados</strong> — a partir de R$ 70,00</li><li><strong>Limpeza, revisão e manutenção de máquinas</strong> — a partir de R$ 50,00</li><li><strong>Limpeza e revisão de sopradores e secadores</strong> — a partir de R$ 90,00</li></ul>
+      <p class="note">Regras: valem até 31/12/2026 · um uso por CPF/CNPJ · não acumulam com outros
+      descontos (ex.: 6+ tesouras) · serviços sujeitos a avaliação prévia — o orçamento é confirmado
+      antes da execução.</p>
+    </div>
+  </div>
+  <script>
+    (function() {
+      try {
+        var src = new URLSearchParams(location.search).get('src') || 'direct';
+        navigator.sendBeacon('https://afiacoesneves.com.br/api/hit?slug=cupons&src=' + encodeURIComponent(src));
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
