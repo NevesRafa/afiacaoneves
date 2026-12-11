@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Ponte Pet — acesso administrativo</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#101820">
+  <link rel="icon" href="/ponte-pet/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/ponte-pet/assets/styles.css">
+</head>
+<body class="pp-app">
+  <header class="pp-header">
+    <div class="wrap pp-header-inner">
+      <a class="pp-brand" href="/ponte-pet/" aria-label="Ponte Pet — página inicial">
+        <img src="/ponte-pet/assets/logo-ponte-pet.svg" alt="" width="42" height="42">
+        <span class="pp-brand-text">
+          <strong>PONTE PET</strong>
+          <small>painel administrativo</small>
+        </span>
+      </a>
+
+      <nav class="pp-nav" id="admin-nav" aria-label="Navegação administrativa">
+        <a href="/ponte-pet/">Ver site</a>
+        <a href="/">Afiações Neves</a>
+      </nav>
+
+      <div class="pp-actions">
+        <a class="pp-link" href="/ponte-pet/">Voltar ao site</a>
+      </div>
+
+      <button class="pp-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="admin-nav" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="pp-app-main">
+    <div class="wrap">
+      <div id="setup-warning"></div>
+
+      <!-- ------------------------------------------------------------------ -->
+      <!-- Login                                                              -->
+      <!-- ------------------------------------------------------------------ -->
+      <section id="login-view" hidden>
+        <div class="pp-auth-card" style="max-width:460px;margin:36px auto 0">
+          <div class="pp-auth-head">
+            <h1>Acesso administrativo</h1>
+            <p>Entre com o e-mail e a senha do administrador da Ponte Pet.</p>
+          </div>
+          <div class="pp-auth-body">
+            <form id="login-form" class="pp-form" autocomplete="on">
+              <div class="pp-field">
+                <label class="pp-label" for="login-email">E-mail</label>
+                <input class="pp-input" id="login-email" name="email" type="email" required autocomplete="username" placeholder="voce@exemplo.com">
+              </div>
+              <div class="pp-field">
+                <label class="pp-label" for="login-password">Senha</label>
+                <input class="pp-input" id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="Sua senha">
+              </div>
+              <div id="login-error" class="pp-alert pp-alert-danger" hidden></div>
+              <button class="pp-btn pp-btn-block" id="login-submit" type="submit">Entrar no painel</button>
+            </form>
+          </div>
+          <div class="pp-auth-foot">
+            Ainda não tem acesso? Fale com a Ponte Pet pelo
+            <a href="https://wa.me/5519996226053" target="_blank" rel="noopener">WhatsApp</a>.
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------ -->
+      <!-- Painel                                                             -->
+      <!-- ------------------------------------------------------------------ -->
+      <section id="panel-view" hidden>
+        <div class="pp-app-head">
+          <div>
+            <span class="pp-kicker">Ponte Pet · operação</span>
+            <h1>Painel de cruzamento</h1>
+            <p>Veja os chamados, calcule o match e faça a ponte pelo WhatsApp.</p>
+          </div>
+          <div class="pp-app-user">
+            <div class="pp-app-avatar" aria-hidden="true">PP</div>
+            <div>
+              <div class="name" id="user-email">—</div>
+              <div class="role">Administrador</div>
+            </div>
+            <button class="pp-btn pp-btn-sm pp-btn-ghost" id="btn-logout" type="button">Sair</button>
+          </div>
+        </div>
+
+        <div id="panel-alert"></div>
+
+        <div class="pp-stat-grid">
+          <div class="pp-stat orange">
+            <div class="value" id="stat-abertas">0</div>
+            <div class="label">Vagas abertas</div>
+          </div>
+          <div class="pp-stat teal">
+            <div class="value" id="stat-andamento">0</div>
+            <div class="label">Em andamento</div>
+          </div>
+          <div class="pp-stat">
+            <div class="value" id="stat-freelancers">0</div>
+            <div class="label">Freelancers cadastrados</div>
+          </div>
+        </div>
+
+        <div class="pp-panel">
+          <div class="pp-panel-head">
+            <div>
+              <h2>Vagas recebidas</h2>
+              <p>Clique em “Ver compatíveis” para abrir o cruzamento.</p>
+            </div>
+            <div class="pp-row">
+              <div class="pp-field">
+                <label class="pp-label" for="filtro-status">Filtrar status</label>
+                <select class="pp-select" id="filtro-status" style="width:auto">
+                  <option value="todas">Todas</option>
+                  <option value="aberta">Aberta</option>
+                  <option value="em_andamento">Em andamento</option>
+                  <option value="fechada">Fechada</option>
+                </select>
+              </div>
+              <button class="pp-btn pp-btn-sm pp-btn-ghost" id="btn-refresh" type="button" style="align-self:flex-end">Atualizar</button>
+            </div>
+          </div>
+
+          <div class="pp-list" id="vagas-list">
+            <div class="pp-empty"><strong>Carregando vagas...</strong></div>
+          </div>
+        </div>
+
+        <div class="pp-panel">
+          <div class="pp-panel-head">
+            <div>
+              <h2>Freelancers cadastrados</h2>
+              <p>Busque por nome, cidade ou especialidade.</p>
+            </div>
+            <div class="pp-field" style="min-width:240px">
+              <label class="pp-label" for="busca-freelancer">Buscar</label>
+              <input class="pp-input" id="busca-freelancer" type="search" placeholder="Ex.: Campinas, felinos, Camila">
+            </div>
+          </div>
+
+          <div class="pp-list" id="freelancers-list">
+            <div class="pp-empty"><strong>Carregando freelancers...</strong></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="pp-backdrop" id="drawer-backdrop"></div>
+
+  <aside class="pp-drawer" id="vaga-drawer" aria-hidden="true" aria-label="Detalhes da vaga e freelancers compatíveis">
+    <div class="pp-drawer-head">
+      <div>
+        <h2 id="drawer-title">Vaga</h2>
+        <p id="drawer-subtitle"></p>
+      </div>
+      <button class="pp-drawer-close" id="drawer-close" type="button" aria-label="Fechar">×</button>
+    </div>
+    <div class="pp-drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <script type="module" src="/ponte-pet/assets/admin.js"></script>
+</body>
+</html>

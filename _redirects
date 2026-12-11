@@ -1,1 +1,5 @@
-
+/ponte /ponte-pet/ 301
+/freela /ponte-pet/ 301
+/ponte-pet/admin /ponte-pet/admin.html 301
+/admin /ponte-pet/admin.html 200
+/admin/ /ponte-pet/admin.html 200

@@ -58,6 +58,7 @@
     opacity:0.85;
   }
   nav a:hover{opacity:1; color:var(--orange);}
+  .nav-whats{display:none !important;}
   .btn{
     display:inline-flex; align-items:center; gap:8px;
     background:var(--orange-dark); color:#fff; text-decoration:none;
@@ -220,6 +221,30 @@
   footer .copyright{border-top:1px solid rgba(255,255,255,0.08); padding-top:22px; font-size:12.5px; color:#9AA4B0;}
 
   /* Responsive */
+  section[id]{scroll-margin-top:80px;}
+  @media (max-width: 980px){
+    nav{display:none;}
+    .menu-toggle{display:block;}
+    header .wrap{gap:12px; justify-content:flex-start;}
+    .brand{margin-right:auto;}
+    .btn-header{margin-left:auto;}
+    .menu-toggle{margin-left:10px;}
+    header.menu-open nav{
+      display:flex; position:absolute; left:0; right:0; top:100%;
+      flex-direction:column; gap:0; background:var(--navy);
+      padding:10px 24px 18px; border-bottom:1px solid rgba(255,255,255,.1);
+      box-shadow:0 18px 30px rgba(0,0,0,.25);
+    }
+    header.menu-open nav a{padding:11px 0; width:100%; font-size:15px;}
+    header.menu-open nav .nav-whats{display:block !important; color:var(--orange); font-weight:600;}
+    .brand span{font-size:17px; white-space:nowrap;}
+    .btn-header{padding:9px 14px; font-size:12.5px; white-space:nowrap;}
+  }
+
+  @media (max-width: 600px){
+    .btn-header{display:none;}
+  }
+
   @media (max-width: 860px){
     section{padding:64px 0;}
     nav{display:none;}
@@ -256,24 +281,64 @@
   .price-table-note{padding:16px 24px;background:var(--bg-light);font-size:13px;color:var(--muted);}
 
   .price-table .vol{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:3px;}
+
+  /* Barra de anúncio — Ponte Pet */
+  .announce-bar{background:var(--orange-dark);color:#fff;font-size:13.5px;}
+  .announce-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px;}
+  .announce-bar a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+  .announce-bar .announce-cta{white-space:nowrap;text-decoration:none;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:5px;font-size:12.5px;}
+  .announce-bar .announce-cta:hover{background:rgba(255,255,255,.26);}
+
+  /* Bloco Ponte Pet na home */
+  .ponte-promo{background:linear-gradient(135deg,#101820 0%,#1A2632 58%,#0C3A34 100%);color:#fff;padding:76px 0;}
+  .ponte-promo .promo-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;}
+  .ponte-promo .promo-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#5EEAD4;display:block;margin-bottom:14px;}
+  .ponte-promo h2{font-size:34px;color:#fff;margin-bottom:16px;max-width:560px;}
+  .ponte-promo p{color:#C3CAD3;font-size:15.5px;max-width:560px;margin-bottom:26px;}
+  .ponte-promo p strong{color:#fff;}
+  .ponte-promo .promo-actions{display:flex;gap:12px;flex-wrap:wrap;}
+  .ponte-promo .promo-note{margin-top:16px;font-size:12.5px;color:#9AA4B0;}
+  .promo-cards{display:grid;gap:12px;}
+  .promo-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:18px 20px;}
+  .promo-card .tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#FFB18A;display:block;margin-bottom:6px;}
+  .promo-card h3{font-family:'IBM Plex Sans';font-weight:600;font-size:16px;color:#fff;margin-bottom:5px;}
+  .promo-card p{font-size:13.5px;color:#B7BFC9;margin:0;}
+  .promo-card a{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:#5EEAD4;text-decoration:none;}
+  .promo-card a:hover{text-decoration:underline;}
+
+  @media (max-width: 860px){
+    .announce-bar .announce-cta{display:none;}
+    .ponte-promo .promo-grid{grid-template-columns:1fr;gap:28px;}
+    .ponte-promo h2{font-size:27px;}
+  }
 </style>
 </head>
 <body>
+
+<div class="announce-bar">
+  <div class="wrap">
+    <span><strong>Novo:</strong> conheça a <a href="/ponte-pet/">Ponte Pet</a> — freelancers de banho e tosa para o seu salão.</span>
+    <a class="announce-cta" href="/ponte-pet/">Conhecer a Ponte Pet →</a>
+  </div>
+</div>
 
 <header>
   <div class="wrap">
     <div class="brand">
       <span>AFIAÇÕES NEVES</span>
     </div>
-    <nav>
+    <nav id="site-nav" aria-label="Navegação principal">
       <a href="#diferenciais">Diferenciais</a>
       <a href="#sobre">Sobre</a>
       <a href="#servicos">Serviços</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#depoimentos">Depoimentos</a>
       <a href="#produtos">Produtos</a>
+      <a href="/ponte-pet/" style="color:var(--orange); font-weight:600;">Ponte Pet</a>
+      <a class="nav-whats" href="https://wa.me/5519996226053" target="_blank" rel="noopener">Falar no WhatsApp</a>
     </nav>
     <a class="btn btn-header" href="https://wa.me/5519996226053" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-nav" aria-expanded="false">☰</button>
   </div>
 </header>
 
@@ -566,6 +631,37 @@
   </div>
 </section>
 
+<section class="ponte-promo">
+  <div class="wrap">
+    <div class="promo-grid">
+      <div>
+        <span class="promo-eyebrow">Novo projeto · Ponte Pet</span>
+        <h2>Precisa de tosador? Procura diárias na região?</h2>
+        <p>A <strong>Ponte Pet</strong> conecta donos de banho e tosa a profissionais avaliados para cobrir faltas, finais de semana e alta demanda. A gente cruza cidade, especialidade e disponibilidade — e só libera o contato depois que os dois lados confirmam.</p>
+        <div class="promo-actions">
+          <a class="btn" href="/ponte-pet/">Conhecer a Ponte Pet</a>
+          <a class="btn" href="/ponte-pet/#form-freelancer" style="background:transparent;border:1px solid rgba(255,255,255,.35);">Sou freelancer</a>
+        </div>
+        <p class="promo-note">Piloto regional em Louveira, Campinas e região · Cadastro gratuito.</p>
+      </div>
+      <div class="promo-cards">
+        <div class="promo-card">
+          <span class="tag">Para salões</span>
+          <h3>Reforço sem bagunça de grupo</h3>
+          <p>Envie o chamado e receba perfis compatíveis com o que o seu salão precisa.</p>
+          <a href="/ponte-pet/#form-dono">Preciso de profissional →</a>
+        </div>
+        <div class="promo-card">
+          <span class="tag">Para freelancers</span>
+          <h3>Mais diárias, menos correria</h3>
+          <p>Cadastre suas especialidades e receba convites só quando a vaga combinar com você.</p>
+          <a href="/ponte-pet/#form-freelancer">Quero receber vagas →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="cta-final">
   <div class="wrap">
     <h2>Antes de comprar equipamento novo, fale com a Afiações Neves.</h2>
@@ -583,6 +679,7 @@
         <h3>Afiações Neves</h3>
         <p>Afiação técnica e manutenção para o mercado de banho e tosa.</p>
         <p class="mono" style="font-size:12.5px; color:#9AA4B0;">CNPJ 62.146.992/0001-17</p>
+        <a href="/ponte-pet/" style="color:var(--orange);font-weight:600;margin-top:10px;">Conheça a Ponte Pet →</a>
       </div>
       <div>
         <h4>Contato</h4>
@@ -602,6 +699,26 @@
   </div>
 </footer>
 
+
+<script>
+  (function () {
+    var header = document.querySelector('header');
+    var toggle = header && header.querySelector('.menu-toggle');
+    if (!header || !toggle) return;
+
+    toggle.addEventListener('click', function () {
+      var open = header.classList.toggle('menu-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    Array.prototype.forEach.call(header.querySelectorAll('nav a'), function (link) {
+      link.addEventListener('click', function () {
+        header.classList.remove('menu-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+</script>
 
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="d6f3678d-d16e-4750-8d08-9fefd49395a2" data-netlify-deploy-branch="main" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiZDZmMzY3OGQtZDE2ZS00NzUwLThkMDgtOWZlZmQ0OTM5NWEyIiwiYWNjb3VudF9pZCI6IjZhNjAxZGJiZTU2ZTIwMThkOTZlNDg3NCIsImRlcGxveV9pZCI6IjZhNjY1MDAzMmZiMTlmOWU3NmZlM2Q0NiIsImlzc3VlciI6Im5mc2VydmVyIn0.zGExQ-QJlA_wpSc5lTzjPciy1gaoV1psSY5SWhZEjsE"></script>
 </body>
