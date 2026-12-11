@@ -11,8 +11,8 @@
  * são as políticas de RLS criadas no schema.sql.
  */
 
-export const SUPABASE_URL = ""; // ex.: "https://abcdefghijkl.supabase.co"
-export const SUPABASE_ANON_KEY = ""; // ex.: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+export const SUPABASE_URL = "https://kdhbkmlzptbaxodztxfm.supabase.co"; // ex.: "https://abcdefghijkl.supabase.co"
+export const SUPABASE_ANON_KEY = "sb_publishable_Q6vTWu5TrW4NDaz4tWqFeA_2cDi9dm7"; // ex.: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 
 /** WhatsApp que recebe o aviso de novos chamados (formato: 55 + DDD + número). */
 export const ADMIN_WHATSAPP = "5519996226053";
