@@ -83,6 +83,33 @@ function validateGroup(container, message) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Visitas (piloto)                                                    */
+/* ------------------------------------------------------------------ */
+
+function trackVisit() {
+  if (!isConfigured || !supabase) return;
+
+  // Conta uma visita por sessão do navegador, sem inflar com reloads.
+  try {
+    if (sessionStorage.getItem("pp_visit_logged")) return;
+    sessionStorage.setItem("pp_visit_logged", "1");
+  } catch {
+    // sessionStorage bloqueado: segue contando.
+  }
+
+  supabase
+    .from("page_views")
+    .insert({
+      page: "ponte-pet",
+      referrer: document.referrer ? document.referrer.slice(0, 500) : null,
+      user_agent: navigator.userAgent.slice(0, 500),
+    })
+    .then(({ error }) => {
+      if (error) console.info("[Ponte Pet] visita não registrada:", error.message);
+    });
+}
+
+/* ------------------------------------------------------------------ */
 /* Formulário A — Freelancer                                           */
 /* ------------------------------------------------------------------ */
 
@@ -272,6 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeader();
   setupFreelancerForm();
   setupOwnerForm();
+  trackVisit();
 
   // Permite links como /ponte-pet/?form=dono#form-dono
   const params = new URLSearchParams(window.location.search);

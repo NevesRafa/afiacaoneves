@@ -356,10 +356,18 @@ function materialStatus(vaga, freelancer) {
   return { ok: true, bonus: hasTools || usesLocal, reason: "Material indiferente" };
 }
 
-function weekdayKey(date) {
-  // 1 = segunda ... 7 = domingo
-  const day = date.getDay();
-  return { 0: 7, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6 }[day];
+const WEEKDAY_LABELS = {
+  0: "Domingo",
+  1: "Segunda",
+  2: "Terça",
+  3: "Quarta",
+  4: "Quinta",
+  5: "Sexta",
+  6: "Sábado",
+};
+
+function weekdayLabel(date) {
+  return WEEKDAY_LABELS[date.getDay()];
 }
 
 function availabilityBonus(vaga, freelancer) {
@@ -376,14 +384,8 @@ function availabilityBonus(vaga, freelancer) {
 
   if (vaga.urgencia_data === "Data específica" && vaga.data_especifica) {
     const date = new Date(`${vaga.data_especifica}T12:00:00`);
-    const key = weekdayKey(date);
-    if (key >= 1 && key <= 5 && days.includes("Seg a Sex")) {
-      return { bonus: true, reason: "Disponível na data" };
-    }
-    if (key === 6 && days.includes("Sábado")) {
-      return { bonus: true, reason: "Disponível na data" };
-    }
-    if (key === 7 && days.includes("Domingo")) {
+    const label = weekdayLabel(date);
+    if (days.includes(label)) {
       return { bonus: true, reason: "Disponível na data" };
     }
     return { bonus: false, reason: "" };
@@ -392,16 +394,10 @@ function availabilityBonus(vaga, freelancer) {
   // Hoje/Amanhã: confere hoje e amanhã (aproximação suficiente para triagem).
   const today = new Date();
   const tomorrow = new Date(today.getTime() + 86400000);
-  const keys = [weekdayKey(today), weekdayKey(tomorrow)];
+  const labels = [weekdayLabel(today), weekdayLabel(tomorrow)];
 
-  if (keys.some((key) => key >= 1 && key <= 5) && days.includes("Seg a Sex")) {
-    return { bonus: true, reason: "Disponível na semana" };
-  }
-  if (keys.includes(6) && days.includes("Sábado")) {
-    return { bonus: true, reason: "Disponível no fim de semana" };
-  }
-  if (keys.includes(7) && days.includes("Domingo")) {
-    return { bonus: true, reason: "Disponível no fim de semana" };
+  if (labels.some((label) => days.includes(label))) {
+    return { bonus: true, reason: "Disponível hoje/amanhã" };
   }
 
   return { bonus: false, reason: "" };

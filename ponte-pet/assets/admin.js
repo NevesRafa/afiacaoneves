@@ -13,6 +13,7 @@ import {
 const state = {
   vagas: [],
   freelancers: [],
+  views: [],
   filter: "todas",
   search: "",
   selectedId: null,
@@ -47,6 +48,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     statAbertas: $("#stat-abertas"),
     statAndamento: $("#stat-andamento"),
     statFreelancers: $("#stat-freelancers"),
+    statVisitas: $("#stat-visitas"),
     drawer: $("#vaga-drawer"),
     backdrop: $("#drawer-backdrop"),
     drawerTitle: $("#drawer-title"),
@@ -242,9 +244,11 @@ async function loadData() {
   if (els.panelAlert) els.panelAlert.innerHTML = "";
   setLoading(els.refresh, true, "Atualizando...");
 
-  const [vagasRes, freelasRes] = await Promise.all([
+  const sinceViews = new Date(Date.now() - 7 * 86400000).toISOString();
+  const [vagasRes, freelasRes, viewsRes] = await Promise.all([
     supabase.from("vagas").select("*").order("created_at", { ascending: false }),
     supabase.from("freelancers").select("*").order("created_at", { ascending: false }),
+    supabase.from("page_views").select("created_at").gte("created_at", sinceViews),
   ]);
 
   setLoading(els.refresh, false);
@@ -269,6 +273,7 @@ async function loadData() {
 
   state.vagas = vagasRes.data || [];
   state.freelancers = freelasRes.data || [];
+  state.views = viewsRes.error ? [] : viewsRes.data || [];
 
   renderStats();
   renderVagas();
@@ -299,6 +304,7 @@ function renderStats() {
   if (els.statAbertas) els.statAbertas.textContent = String(abertas);
   if (els.statAndamento) els.statAndamento.textContent = String(andamento);
   if (els.statFreelancers) els.statFreelancers.textContent = String(state.freelancers.length);
+  if (els.statVisitas) els.statVisitas.textContent = String(state.views.length);
 }
 
 function renderVagas() {
