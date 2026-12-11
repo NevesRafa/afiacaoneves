@@ -350,7 +350,7 @@ function materialStatus(vaga, freelancer) {
   }
 
   if (vaga.exige_material === "Não, fornecemos aqui") {
-    return { ok: true, bonus: usesLocal, reason: usesLocal ? "Prefere usar o material do salão" : "Aceita material do salão" };
+    return { ok: true, bonus: usesLocal, reason: usesLocal ? "Prefere usar o material do banho e tosa" : "Aceita material do banho e tosa" };
   }
 
   return { ok: true, bonus: hasTools || usesLocal, reason: "Material indiferente" };

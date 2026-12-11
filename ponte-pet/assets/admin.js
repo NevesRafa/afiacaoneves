@@ -465,7 +465,7 @@ function renderDrawer(vaga) {
   els.drawerBody.innerHTML = `
     <div class="pp-detail-grid">
       <div class="pp-detail"><div class="k">Responsável</div><div class="v">${escapeHtml(vaga.nome_responsavel)}</div></div>
-      <div class="pp-detail"><div class="k">WhatsApp do salão</div><div class="v"><a href="${waLink(vaga.whatsapp, `Olá ${vaga.nome_responsavel}, aqui é da Ponte Pet sobre a vaga em ${vaga.cidade_bairro}.`)}" target="_blank" rel="noopener" style="color:var(--teal-dark);font-weight:700">${escapeHtml(vaga.whatsapp)}</a></div></div>
+      <div class="pp-detail"><div class="k">WhatsApp do banho e tosa</div><div class="v"><a href="${waLink(vaga.whatsapp, `Olá ${vaga.nome_responsavel}, aqui é da Ponte Pet sobre a vaga em ${vaga.cidade_bairro}.`)}" target="_blank" rel="noopener" style="color:var(--teal-dark);font-weight:700">${escapeHtml(vaga.whatsapp)}</a></div></div>
       <div class="pp-detail"><div class="k">Cidade / bairro</div><div class="v">${escapeHtml(vaga.cidade_bairro)}</div></div>
       <div class="pp-detail"><div class="k">Quando</div><div class="v">${escapeHtml(urgencyLabel(vaga))}</div></div>
       <div class="pp-detail"><div class="k">Material</div><div class="v">${escapeHtml(vaga.exige_material)}</div></div>

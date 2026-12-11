@@ -239,7 +239,7 @@ function setupOwnerForm() {
 
     const summary = [
       "Novo pedido na Ponte Pet",
-      `Salão: ${payload.nome_petshop}`,
+      `Banho e tosa: ${payload.nome_petshop}`,
       `Responsável: ${payload.nome_responsavel}`,
       `Cidade/bairro: ${payload.cidade_bairro}`,
       `Quando: ${when}`,

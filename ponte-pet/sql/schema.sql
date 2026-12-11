@@ -4,7 +4,7 @@
 --
 -- Resultado:
 --   • public.freelancers  → cadastro público (INSERT anônimo)
---   • public.vagas        → pedidos dos salões (INSERT anônimo)
+--   • public.vagas        → pedidos dos banhos e tosas (INSERT anônimo)
 --   • public.admins       → lista de administradores (sem acesso pelo site)
 --   • RLS: anon só INSERT; SELECT/UPDATE/DELETE apenas admin autenticado.
 -- ============================================================================

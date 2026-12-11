@@ -1,4 +1,4 @@
-# Ponte Pet — MVP de conexão entre freelancers e salões de banho e tosa
+# Ponte Pet — MVP de conexão entre freelancers e estabelecimentos de banho e tosa
 
 Área nova do site **afiacoesneves.com.br** para conectar donos de banho e tosa a
 tosadores/banhistas freelancers da região de Louveira, Campinas e entorno.
@@ -42,7 +42,7 @@ afiacaoneves-site/
 |---|---|
 | `/ponte-pet/` | Página pública com os dois formulários |
 | `/ponte-pet/?form=freelancer` | Abre rolando no formulário de freelancer |
-| `/ponte-pet/?form=dono` | Abre rolando no formulário de salão |
+| `/ponte-pet/?form=dono` | Abre rolando no formulário de banho e tosa |
 | `/ponte-pet/admin.html` | Painel administrativo |
 | `/admin` | Atalho (redirect) para o painel |
 | `/ponte` e `/freela` | Atalhos para a página pública |
@@ -68,7 +68,7 @@ afiacaoneves-site/
 O script cria:
 
 - `public.freelancers` — cadastro público de profissionais
-- `public.vagas` — pedidos públicos dos salões (`status` padrão `aberta`)
+- `public.vagas` — pedidos públicos dos banhos e tosas (`status` padrão `aberta`)
 - `public.admins` — quem pode ler/editar
 - `public.is_admin()` — função usada pelas políticas
 - RLS: `anon` só pode **INSERT**; `SELECT/UPDATE/DELETE` só para admin autenticado
@@ -147,7 +147,7 @@ Depois abra:
 
 1. Envie um cadastro de freelancer com todos os campos.
 2. Confira a linha em **Table Editor → freelancers**.
-3. Envie um pedido de salão.
+3. Envie um pedido de banho e tosa.
 4. Confira a linha em **Table Editor → vagas** com `status = aberta`.
 5. Entre em `/admin` com o usuário administrador.
 6. Abra a vaga, confira o score e clique em **Chamar no WhatsApp**.
@@ -204,8 +204,8 @@ Limitações deste MVP (conscientes):
 - Sem CAPTCHA/rate limit: se houver spam, adicionar Cloudflare Turnstile ou
   reCAPTCHA no formulário e uma Netlify Function de validação.
 - Sem envio automático de e-mail: a Ponte Pet é avisada manualmente pelo
-  WhatsApp (o formulário do salão já oferece esse atalho).
-- Sem pagamentos: o combinado é direto entre salão e freelancer.
+  WhatsApp (o formulário do estabelecimento já oferece esse atalho).
+- Sem pagamentos: o combinado é direto entre o banho e tosa e o freelancer.
 - Sem edição de perfil pelo freelancer: para o piloto, a equipe ajusta no
   Table Editor do Supabase se necessário.
 
@@ -217,7 +217,7 @@ O site atual já está na Netlify. Basta:
 
 ```bash
 git add .
-git commit -m "Adiciona Ponte Pet: cadastro de freelancers, chamados de salões e painel admin"
+git commit -m "Adiciona Ponte Pet: cadastro de freelancers, chamados de banhos e tosas e painel admin"
 git push
 ```
 
