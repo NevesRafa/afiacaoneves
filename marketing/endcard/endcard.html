@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, initial-scale=1">
+  <title>Ponte Pet — end card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0B0F14; }
+    body {
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 14% 8%, rgba(255,106,26,.26), transparent 34%),
+        radial-gradient(circle at 86% 84%, rgba(15,157,130,.24), transparent 40%),
+        linear-gradient(160deg, #101820 0%, #0B0F14 58%, #0E2523 100%);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.55), transparent 78%);
+      pointer-events: none;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute; left: 0; right: 0; top: 0;
+      height: 8px;
+      background: linear-gradient(90deg, #FF6A1A, #0F9D82);
+      z-index: 10;
+    }
+
+    .top {
+      position: relative; z-index: 2;
+      padding: 84px 92px 0;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 18px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 20px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #5EEAD4;
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: "";
+      width: 40px; height: 1px;
+      background: rgba(94,234,212,.6);
+    }
+
+    .center {
+      position: relative; z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 92px;
+      margin-top: 92px;
+      text-align: center;
+    }
+
+    .logo-badge {
+      width: 196px; height: 196px;
+      border-radius: 44px;
+      background: #F4F5F7;
+      display: grid; place-items: center;
+      box-shadow: 0 30px 80px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.65);
+    }
+    .logo-badge svg { width: 168px; height: 168px; display: block; }
+
+    .brand {
+      margin-top: 34px;
+    }
+    .brand h1 {
+      font-family: 'Archivo Black', sans-serif;
+      font-weight: 400;
+      font-size: 104px;
+      line-height: .95;
+      letter-spacing: .015em;
+      color: #fff;
+    }
+    .brand .by {
+      margin-top: 18px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 24px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #9AA4B0;
+    }
+
+    .divider {
+      width: 100%;
+      max-width: 760px;
+      height: 1px;
+      margin: 58px 0 52px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+    }
+
+    h2 {
+      font-family: 'Archivo Black', sans-serif;
+      font-weight: 400;
+      font-size: 82px;
+      line-height: 1.02;
+      letter-spacing: -.015em;
+      max-width: 860px;
+    }
+    h2 .accent { color: #FF6A1A; }
+
+    .sub {
+      margin-top: 26px;
+      font-size: 31px;
+      line-height: 1.42;
+      color: #C3CAD3;
+      max-width: 760px;
+    }
+    .sub strong { color: #fff; font-weight: 600; }
+
+    .cta {
+      margin-top: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 96px;
+      padding: 0 46px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #FF6A1A 0%, #C94F0F 100%);
+      box-shadow: 0 22px 50px rgba(201,79,15,.35);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 37px;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .small {
+      margin-top: 30px;
+      font-size: 23px;
+      color: #9AA4B0;
+      letter-spacing: .01em;
+    }
+
+    .pills {
+      margin-top: 34px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.05);
+      font-size: 22px;
+      color: #E7EAEE;
+    }
+    .pill .dot { width: 11px; height: 11px; border-radius: 50%; background: #0F9D82; }
+    .pill.orange .dot { background: #FF6A1A; }
+
+    .footer {
+      position: absolute; left: 0; right: 0; bottom: 74px; z-index: 2;
+      text-align: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 21px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #7E8894;
+    }
+
+    .bridge-art {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      width: 1080px; height: 520px;
+      z-index: 1;
+      opacity: .8;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg class="bridge-art" viewBox="0 0 1080 520" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="arch" x1="120" y1="420" x2="960" y2="150" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#0F9D82" stop-opacity=".10"/>
+          <stop offset=".55" stop-color="#FF6A1A" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#FF6A1A" stop-opacity=".12"/>
+        </linearGradient>
+        <linearGradient id="deck" x1="80" y1="420" x2="1000" y2="420" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#0F9D82" stop-opacity=".15"/>
+          <stop offset=".5" stop-color="#0F9D82" stop-opacity=".8"/>
+          <stop offset="1" stop-color="#0F9D82" stop-opacity=".15"/>
+        </linearGradient>
+      </defs>
+      <path d="M80 420C80 245 286 105 540 105s460 140 460 315" stroke="url(#arch)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M40 424h1000" stroke="url(#deck)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M170 424v-78M910 424v-78" stroke="#FF6A1A" stroke-opacity=".28" stroke-width="6" stroke-linecap="round"/>
+      <path d="M240 424v-40M840 424v-40" stroke="#0F9D82" stroke-opacity=".32" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="540" cy="105" r="10" fill="#FF6A1A" fill-opacity=".7"/>
+      <circle cx="540" cy="105" r="26" stroke="#FF6A1A" stroke-opacity=".22" stroke-width="2"/>
+    </svg>
+
+    <div class="top">
+      <span class="eyebrow">Piloto regional · Louveira, Campinas e região</span>
+    </div>
+
+    <div class="center">
+      <div class="logo-badge" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ponte Pet">
+          <rect width="64" height="64" rx="16" fill="#101820"/>
+          <path d="M11 42c0-11 9-20 20-20h2c11 0 20 9 20 20" fill="none" stroke="#FF6A1A" stroke-width="5" stroke-linecap="round"/>
+          <path d="M7 44h50" stroke="#0F9D82" stroke-width="5" stroke-linecap="round"/>
+          <g fill="#FFFFFF">
+            <ellipse cx="24.5" cy="29.5" rx="3" ry="4" transform="rotate(-18 24.5 29.5)"/>
+            <ellipse cx="31" cy="27" rx="3" ry="4"/>
+            <ellipse cx="37.5" cy="29.5" rx="3" ry="4" transform="rotate(18 37.5 29.5)"/>
+            <ellipse cx="43.5" cy="34" rx="2.6" ry="3.5" transform="rotate(32 43.5 34)"/>
+            <path d="M32.5 34c-4.6 0-8.2 3.3-8.2 6.3 0 2 1.5 3.2 3.5 3.2 1.6 0 2.9-.9 4.7-.9s3.1.9 4.7.9c2 0 3.5-1.2 3.5-3.2 0-3-3.6-6.3-8.2-6.3Z"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="brand">
+        <h1>PONTE PET</h1>
+        <div class="by">por Afiações Neves</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2>Cadastre-se <span class="accent">grátis</span></h2>
+      <p class="sub">
+        A ponte entre <strong>freelancers</strong> e<br>
+        <strong>donos de banho e tosa</strong> da região.
+      </p>
+
+      <div class="cta">teste.afiacoesneves.com.br</div>
+
+      <div class="pills">
+        <span class="pill orange"><span class="dot"></span>Sou freelancer</span>
+        <span class="pill"><span class="dot"></span>Sou dono de banho e tosa</span>
+      </div>
+
+      <p class="small">Contato só depois que os dois lados confirmam.</p>
+    </div>
+
+    <div class="footer">Uma iniciativa da Afiações Neves</div>
+  </div>
+</body>
+</html>

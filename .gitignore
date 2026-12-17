@@ -1,0 +1,15 @@
+﻿
+# --- adicionado na publicacao 2026-12-17 ---
+__pycache__/
+*.pyc
+*.log
+.env
+.venv/
+venv/
+.idea/
+node_modules/
+build/
+dist/
+.gradle/
+*.iml
+local.properties
